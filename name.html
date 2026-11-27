@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Experiment 6 - Name & Password Validation</title>
+    <script type="text/javascript">
+        function validateForm() {
+            var name = document.getElementById("name").value.trim();
+            var password = document.getElementById("password").value;
+
+            // 1. Name validation: alphabets and spaces only
+            var namePattern = /^[A-Za-z ]+$/;
+
+            if (name.length < 6) {
+                alert("Error: Name must not be less than 6 characters.");
+                document.getElementById("name").focus();
+                return false;
+            }
+
+            if (!namePattern.test(name)) {
+                alert("Error: Name should contain alphabets only.");
+                document.getElementById("name").focus();
+                return false;
+            }
+
+            // 2. Password validation: minimum 6 characters
+            if (password.length < 6) {
+                alert("Error: Password should not be less than 6 characters in length.");
+                document.getElementById("password").focus();
+                return false;
+            }
+
+            alert("Validation Successful: Name and Password are valid!");
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <h2 align="center">Experiment 6: Name & Password Validation</h2>
+    <form name="regForm" onsubmit="return validateForm()">
+        <table border="1" align="center" cellpadding="8" cellspacing="0" width="400">
+            <tr>
+                <td><b>Name:</b></td>
+                <td><input type="text" id="name" name="name"></td>
+            </tr>
+            <tr>
+                <td><b>Password:</b></td>
+                <td><input type="password" id="password" name="password"></td>
+            </tr>
+            <tr align="center">
+                <td colspan="2">
+                    <input type="submit" value="Submit">
+                    <input type="reset" value="Reset">
+                </td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html>
